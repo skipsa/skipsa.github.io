@@ -82,5 +82,5 @@ window.GALLERY_CONFIG = {
     "Barnabe-5088 Small.jpeg",
     "Barnabe-4979 Small.jpeg"
   ],
-  apiUrl: ""
+  apiUrl: "https://little-mode-6e45.patrick-slama.workers.dev"
 };
