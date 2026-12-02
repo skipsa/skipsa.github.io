@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+  --ink: #22231f;
+  --muted: #76766f;
+  --paper: #f6f5f2;
+  --card: #fff;
+  --line: #e8e6e1;
+  --blue: #1677e8;
+  --blue-soft: #e8f2ff;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.topbar {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px max(22px, calc((100vw - 1200px) / 2));
+  background: rgb(246 245 242 / 94%);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+.intro { min-width: 0; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(22px, 3vw, 32px); line-height: 1.1; }
+.subtitle { margin: 7px 0 0; color: var(--muted); }
+.voter-control { display: grid; flex: 0 0 190px; gap: 5px; }
+.voter-control label { color: var(--muted); font-size: 13px; }
+select {
+  width: 100%; min-height: 44px; padding: 0 36px 0 12px; border: 1px solid #d6d4ce;
+  border-radius: 10px; background: #fff; color: var(--ink); font: inherit;
+}
+main { max-width: 1200px; margin: 0 auto; padding: 12px 22px 54px; }
+.status { min-height: 24px; margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.status.error { color: #b42318; }
+.gallery { columns: 2; column-gap: 22px; }
+.photo-card {
+  display: inline-block; width: 100%; margin: 0 0 22px; padding: 8px; overflow: hidden;
+  break-inside: avoid; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+  box-shadow: 0 2px 8px rgb(20 20 20 / 4%);
+}
+.photo-frame { position: relative; overflow: hidden; border-radius: 11px; background: #e9e7e2; }
+.photo-frame img { display: block; width: 100%; height: auto; min-height: 170px; object-fit: cover; cursor: zoom-in; transition: transform .3s ease; }
+@media (hover: hover) and (pointer: fine) { .photo-frame:hover img { transform: scale(1.015); } }
+.photo-placeholder { display: grid; min-height: 210px; place-items: center; color: #8d8a82; font-size: 14px; }
+.photo-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 4px 2px; }
+.photo-number { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+.vote-buttons { display: flex; gap: 8px; }
+.vote-button {
+  display: grid; width: 42px; height: 40px; place-items: center; border: 1px solid var(--line);
+  border-radius: 11px; background: #fff; color: #555650; cursor: pointer; font-size: 20px;
+  transition: color .15s, background .15s, border-color .15s, transform .15s;
+}
+.vote-button:hover { border-color: #9dc9ff; background: var(--blue-soft); }
+.vote-button:active { transform: scale(.96); }
+.vote-button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+.vote-button:disabled { cursor: wait; opacity: .6; }
+.lightbox[hidden] { display: none; }
+.lightbox { position: fixed; z-index: 20; inset: 0; display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; justify-items: center; padding: 32px; background: rgb(14 15 16 / 94%); }
+.lightbox figure { display: grid; max-width: min(100%, 1200px); max-height: 100%; margin: 0; justify-items: center; }
+.lightbox img { display: block; max-width: 100%; max-height: calc(100vh - 100px); object-fit: contain; }
+.lightbox figcaption { padding-top: 10px; color: #eee; }
+.lightbox button { color: #fff; border: 0; background: transparent; cursor: pointer; }
+.lightbox-close { position: absolute; top: 14px; right: 22px; font-size: 38px; }
+.lightbox-arrow { width: 54px; height: 70px; font-size: 52px; }
+@media (max-width: 700px) {
+  .topbar { position: static; align-items: stretch; flex-direction: column; gap: 14px; padding: 18px 16px; }
+  .voter-control { flex-basis: auto; }
+  main { padding: 12px 14px 36px; }
+  .gallery { columns: 1; }
+  .photo-card { margin-bottom: 16px; }
+  .lightbox { grid-template-columns: 42px minmax(0, 1fr) 42px; padding: 18px 8px; }
+  .lightbox-arrow { width: 40px; }
+}
